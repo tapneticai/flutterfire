@@ -9,7 +9,6 @@ import android.content.Intent;
 import android.os.Handler;
 import android.util.Log;
 import androidx.annotation.NonNull;
-import androidx.annotation.VisibleForTesting;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -88,16 +87,6 @@ public class FlutterFirebaseMessagingBackgroundService extends JobIntentService 
       return;
     }
     flutterBackgroundExecutor.startBackgroundIsolate();
-  }
-
-  @VisibleForTesting
-  static boolean isolateStartRequested() {
-    return flutterBackgroundExecutor != null && flutterBackgroundExecutor.isolateStartRequested();
-  }
-
-  @VisibleForTesting
-  static void resetExecutorForTests() {
-    flutterBackgroundExecutor = null;
   }
 
   /**

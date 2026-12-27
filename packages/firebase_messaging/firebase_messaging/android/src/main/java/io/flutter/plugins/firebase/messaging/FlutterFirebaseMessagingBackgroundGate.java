@@ -9,11 +9,8 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.util.Log;
 import androidx.annotation.Nullable;
-import androidx.annotation.VisibleForTesting;
-import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 final class FlutterFirebaseMessagingBackgroundGate {
   static final String METADATA_KEY = "firebase_messaging_background_handler_enabled";
@@ -46,23 +43,6 @@ final class FlutterFirebaseMessagingBackgroundGate {
   static void clearHandlesAsync(Context context) {
     Context appContext = applicationContext(context);
     clearExecutor.execute(() -> clearHandles(appContext));
-  }
-
-  @VisibleForTesting
-  static void awaitClearForTests() throws InterruptedException {
-    CountDownLatch latch = new CountDownLatch(1);
-    clearExecutor.execute(latch::countDown);
-    if (!latch.await(5, TimeUnit.SECONDS)) {
-      throw new AssertionError("callback handle clear did not finish");
-    }
-  }
-
-  @VisibleForTesting
-  static void resetForTests() {
-    synchronized (manifestLock) {
-      manifestRead = false;
-      manifestEnabled = null;
-    }
   }
 
   @Nullable
